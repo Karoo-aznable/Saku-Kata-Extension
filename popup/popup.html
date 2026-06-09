@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Saku Kata</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- NAVIGASI TETAP -->
+    <div id="nav">
+      <button id="btn-lang" class="btn-lang">ID</button>
+      <button id="btn-add" class="btn-nav" title="Tambah Kata">+</button>
+      <button id="btn-list" class="btn-nav" title="Koleksi Kata">☰</button>
+      <button id="btn-quiz" class="btn-nav btn-quiz-nav" title="Kuis">Kuis</button>
+    </div>
+
+    <!-- HALAMAN INPUT KATA -->
+    <div id="page-input" class="page active">
+      <h2>Tambah Kata</h2>
+      <input type="text" id="input-word" placeholder="Ketik kata baru..." />
+
+      <!-- Saran definisi dari kamus -->
+      <div id="suggestions-container" style="display:none;">
+        <p class="suggestions-label">Pilih definisi dari kamus:</p>
+        <div id="suggestions-list"></div>
+        <p class="suggestions-or">— atau ketik sendiri —</p>
+      </div>
+
+      <textarea id="input-def" placeholder="Ketik definisi..." style="display:none;"></textarea>
+      <button id="btn-save" style="display:none;">Simpan</button>
+      <p id="msg" class="msg"></p>
+    </div>
+
+    <!-- HALAMAN LIST KOLEKSI -->
+    <div id="page-list" class="page">
+      <h2>Koleksi Kata</h2>
+      <div id="word-list"></div>
+      <p id="msg-list" class="msg"></p>
+    </div>
+
+    <!-- HALAMAN KUIS -->
+    <div id="page-quiz" class="page">
+      <h2>Kuis</h2>
+      <div id="quiz-content">
+        <p id="quiz-definition" class="quiz-def"></p>
+        <input type="text" id="quiz-answer" placeholder="Ketik jawabanmu..." />
+        <button id="btn-submit">Jawab</button>
+        <p id="quiz-feedback" class="feedback"></p>
+      </div>
+      <p id="msg-quiz" class="msg"></p>
+    </div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

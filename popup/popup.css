@@ -1,0 +1,308 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 14px;
+  background: #f9f9f9;
+  color: #333;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+}
+
+/* NAVIGASI */
+#nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: #4f46e5;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-lang {
+  background: white;
+  color: #4f46e5;
+  border: none;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-nav {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-nav:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.btn-quiz-nav {
+  background: white;
+  color: #4f46e5;
+  border: none;
+  font-weight: bold;
+}
+
+.btn-quiz-nav:hover {
+  background: #e0e0ff;
+}
+
+/* HALAMAN */
+.page {
+  display: none;
+  padding: 24px;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  overflow-y: auto;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.page.active {
+  display: flex;
+}
+
+.page h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #4f46e5;
+  margin-bottom: 4px;
+}
+
+/* INPUT */
+input[type="text"], textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+}
+
+input[type="text"]:focus, textarea:focus {
+  border-color: #4f46e5;
+}
+
+textarea {
+  height: 100px;
+}
+
+button#btn-save {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  width: 100%;
+}
+
+button#btn-save:hover {
+  background: #4338ca;
+}
+
+/* PESAN */
+.msg {
+  font-size: 13px;
+  color: #666;
+  text-align: center;
+  min-height: 18px;
+}
+
+/* LIST KATA */
+#word-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.word-card {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.word-card .word-title {
+  font-weight: 600;
+  font-size: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.word-card .word-def {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+}
+
+.badge-mastered {
+  background: #d1fae5;
+  color: #065f46;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.card-actions button {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+  color: #555;
+}
+
+.card-actions button:hover {
+  background: #f0f0f0;
+}
+
+/* KUIS */
+#quiz-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.quiz-def {
+  font-size: 15px;
+  color: #333;
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 16px;
+  line-height: 1.6;
+  min-height: 80px;
+}
+
+button#btn-submit {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  width: 100%;
+}
+
+button#btn-submit:hover {
+  background: #4338ca;
+}
+
+.feedback {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  min-height: 20px;
+}
+
+.feedback.benar {
+  color: #059669;
+}
+
+.feedback.salah {
+  color: #dc2626;
+}
+
+/* SARAN DEFINISI */
+.suggestions-label {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.suggestions-or {
+  font-size: 12px;
+  color: #aaa;
+  text-align: center;
+  margin: 8px 0 4px;
+}
+
+#suggestions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  background: white;
+  border: 1px solid #e0e0ff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+  line-height: 1.5;
+  transition: background 0.15s ease;
+}
+
+.suggestion-item:hover {
+  background: #ede9fe;
+  border-color: #4f46e5;
+}
+
+.suggestion-item .suggestion-type {
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 2px;
+}
+
+.suggestions-loading {
+  font-size: 13px;
+  color: #888;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.suggestions-error {
+  font-size: 12px;
+  color: #aaa;
+  text-align: center;
+  padding: 6px 0;
+}
